@@ -1,0 +1,201 @@
+.sign-up-modal-content {
+  padding: 0 20px 10px;
+  font-family: 'Inter', sans-serif;
+  text-align: center;
+  color: #1a1a1a;
+}
+
+.sign-up-title {
+  font-size: 28px;
+  font-weight: 900;
+  font-style: italic;
+  font-family: 'Arial Black', 'Impact', sans-serif;
+  margin: 0 0 16px;
+  text-align: left;
+}
+
+.sign-up-subtitle {
+  font-size: 14px;
+  color: #1a1a1a;
+  line-height: 1.4;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.sign-up-input-group {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.sign-up-input-group .input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #1a1a1a;
+}
+
+.sign-up-input-group .input-icon-right {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+.sign-up-input {
+  width: 100%;
+  padding: 14px 44px;
+  /* Space for both left and right icons */
+  border: 1px solid #c0c0c0;
+  border-radius: 4px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.sign-up-input:focus {
+  border-color: #1a1a1a;
+}
+
+.sign-up-input-group.disabled .sign-up-input {
+  background-color: #ffffff;
+  border-color: #e0e0e0;
+  color: #a0a0a0;
+}
+
+.sign-up-input-group.disabled .input-icon,
+.sign-up-input-group.disabled .input-icon-right {
+  color: #d0d0d0;
+}
+
+.sign-up-input-group.disabled input::placeholder {
+  color: #a0a0a0;
+}
+
+.password-hints {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px 0;
+  text-align: left;
+}
+
+.password-hints li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #888888;
+  margin-bottom: 6px;
+}
+
+.password-hints li svg {
+  color: #b0b0b0;
+  /* Light grey checkmarks as in the image */
+}
+
+.terms-checkbox-group {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+}
+
+.custom-checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  width: 20px;
+  background-color: #fff;
+  border: 1px solid #c0c0c0;
+  border-radius: 4px;
+  margin-right: 12px;
+  transition: all 0.2s;
+}
+
+.custom-checkbox input:checked~.checkmark {
+  background-color: #ff0000;
+  border-color: #ff0000;
+}
+
+.checkmark svg {
+  opacity: 0;
+}
+
+.custom-checkbox input:checked~.checkmark svg {
+  opacity: 1;
+}
+
+.terms-text {
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+.terms-text a {
+  color: #1a1a1a;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.sign-up-continue-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #b0b0b0;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: not-allowed;
+  margin-bottom: 32px;
+}
+
+.sign-up-switch {
+  font-size: 16px;
+  color: #1a1a1a;
+  margin-bottom: 24px;
+}
+
+.sign-up-switch .link-style {
+  font-weight: 700;
+  color: #1a1a1a;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.sign-up-footer {
+  font-size: 12px;
+  color: #777777;
+  line-height: 1.5;
+  padding-top: 16px;
+}
+
+.sign-up-footer a {
+  color: #1a1a1a;
+  font-weight: 700;
+  text-decoration: underline;
+}

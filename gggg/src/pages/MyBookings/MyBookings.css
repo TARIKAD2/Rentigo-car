@@ -1,0 +1,397 @@
+/* ═══════════════════════════════════════════════
+   MY BOOKINGS — Rintigo Premium
+   ═══════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+.mb-page {
+  min-height: 100vh;
+  background: #f5f7f6;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  padding-bottom: 60px;
+}
+
+/* Loading */
+.mb-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 16px;
+  color: #888;
+}
+
+.mb-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #eee;
+  border-top-color: #8C9C7C;
+  border-radius: 50%;
+  animation: mbSpin 0.8s linear infinite;
+}
+
+@keyframes mbSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Container */
+.mb-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px 32px;
+}
+
+/* Header */
+.mb-header {
+  margin-bottom: 36px;
+}
+
+.mb-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1a1a1a;
+  font-family: 'Space Grotesk', sans-serif;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+
+.mb-subtitle {
+  font-size: 15px;
+  color: #8C9C7C;
+  margin: 0;
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* Empty State */
+.mb-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.mb-empty-icon {
+  font-size: 56px;
+}
+
+.mb-empty h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.mb-empty p {
+  color: #888;
+  font-size: 15px;
+  margin: 0;
+}
+
+.mb-browse-btn {
+  margin-top: 12px;
+  padding: 13px 32px;
+  background: #232826;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.mb-browse-btn:hover {
+  background: #8C9C7C;
+  transform: translateY(-1px);
+}
+
+/* ═══ Cards Grid ═══ */
+.mb-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+}
+
+/* ═══ Single Card ═══ */
+.mb-card {
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid #e5e8e6;
+  overflow: hidden;
+  position: relative;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.mb-card:hover {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  transform: translateY(-3px);
+}
+
+/* Status Badge */
+.mb-status-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 5;
+}
+
+.mb-status--pending {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffc107;
+}
+
+.mb-status--confirmed {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #28a745;
+}
+
+.mb-status--refused {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #dc3545;
+}
+
+/* Car Image */
+.mb-card-img-wrapper {
+  width: 100%;
+  height: 150px;
+  background: #f0f2f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mb-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mb-card-emoji {
+  font-size: 56px;
+}
+
+/* Card Body */
+.mb-card-body {
+  padding: 16px;
+}
+
+.mb-car-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0 0 4px;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.mb-car-matricule {
+  font-size: 13px;
+  color: #8C9C7C;
+  margin: 0 0 10px;
+  font-weight: 500;
+}
+
+/* Dates */
+.mb-card-dates,
+.mb-card-duration {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.mb-card-dates svg,
+.mb-card-duration svg {
+  color: #999;
+  flex-shrink: 0;
+}
+
+/* Price Row */
+.mb-card-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #f0f2f1;
+}
+
+.mb-card-price {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1a1a1a;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.mb-card-payment {
+  font-size: 12px;
+  font-weight: 600;
+  color: #8C9C7C;
+  background: #f0f2ed;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* Review Button */
+.mb-review-btn {
+  width: 100%;
+  padding: 9px;
+  margin-top: 10px;
+  background: #f5f7f6;
+  border: 1.5px solid #e5e8e6;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #aaa;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  transition: all 0.2s;
+}
+
+/* Extend Button */
+.mb-extend-btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  background: #1a6b4a;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  transition: all 0.25s;
+  box-sizing: border-box;
+}
+
+.mb-extend-btn:hover {
+  background: #145a3e;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(26, 107, 74, 0.3);
+}
+
+/* ═══ Cancel Modal ═══ */
+.mb-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.mb-modal {
+  background: #fff;
+  width: 90%;
+  max-width: 420px;
+  border-radius: 20px;
+  padding: 32px;
+}
+
+.mb-modal h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1a1a1a;
+  font-family: 'Space Grotesk', sans-serif;
+  margin: 0 0 12px;
+}
+
+.mb-modal p {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+
+.mb-modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.mb-modal-btn {
+  flex: 1;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  transition: all 0.2s;
+}
+
+.mb-modal-btn.danger {
+  background: #dc3545;
+  color: #fff;
+}
+
+.mb-modal-btn.danger:hover:not(:disabled) {
+  background: #c82333;
+}
+
+.mb-modal-btn.secondary {
+  background: #f5f7f6;
+  color: #333;
+  border: 1.5px solid #e5e8e6;
+}
+
+.mb-modal-btn.secondary:hover {
+  background: #eee;
+}
+
+/* ═══ Responsive ═══ */
+@media (max-width: 1200px) {
+  .mb-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .mb-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .mb-container {
+    padding: 24px 16px;
+  }
+
+  .mb-title {
+    font-size: 22px;
+  }
+
+  .mb-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mb-modal-actions {
+    flex-direction: column;
+  }
+}

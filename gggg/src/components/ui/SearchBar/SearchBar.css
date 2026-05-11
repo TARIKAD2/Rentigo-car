@@ -1,0 +1,446 @@
+.hero-search-bar {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
+}
+
+.search-main-row {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+}
+
+.search-input-box {
+    position: relative;
+    border: 1.5px solid #a6a6a6aa;
+    border-radius: 10px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    height: 56px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.search-input-box:hover {
+    border-color: #191313a5;
+}
+
+.search-input-box.city-box {
+    flex: 3;
+}
+
+.search-input-box.date-box {
+    flex: 2;
+}
+
+.search-input-box.time-box {
+    flex: 1;
+}
+
+.search-input-box label {
+    position: absolute;
+    top: -9px;
+    left: 12px;
+    background: #ffffff;
+    padding: 0 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #717171;
+    pointer-events: none;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.search-input-box .input-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    font-size: 15px;
+    color: #222222;
+}
+
+.search-input-box .input-icon {
+    color: #717171;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-input-box .value-text {
+    font-weight: 500;
+}
+
+.search-input-box .value-text.placeholder {
+    color: #999;
+    font-weight: 400;
+}
+
+.date-separator {
+    margin: 0 8px;
+    color: #717171;
+    font-weight: 400;
+}
+
+.search-section:hover {
+    background-color: #a3a3a32b;
+}
+
+.search-section label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #000000;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+}
+
+.search-section .city-value,
+.search-section .date-value {
+    font-size: 16px;
+    color: #d05151;
+    font-weight: 400;
+}
+
+.search-section .city-value.has-value,
+.search-section .date-value.has-value {
+    color: #222222;
+    font-weight: 500;
+}
+
+.search-submit-btn {
+    background: #232826;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.search-submit-btn:hover {
+    background: #393D3A;
+    transform: scale(1.02);
+}
+
+.search-submit-btn:active {
+    transform: scale(0.98);
+}
+
+.search-icon-wrapper {
+    background: transparent;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.range-datepicker-container {
+    display: contents;
+}
+
+/* ========== Range Date Picker Popup ========== */
+.range-picker-popup {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    padding: 24px;
+    width: fit-content;
+    border: 1px solid #e0e0e0;
+}
+
+.calendar-container {
+    display: flex;
+    gap: 0;
+}
+
+.month-section {
+    width: 270px;
+    padding: 0 16px;
+}
+
+.month-section:first-child {
+    border-right: 1px solid #ebebeb;
+}
+
+.month-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.month-header h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+    color: #1a1a1a;
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    width: 28px;
+    height: 28px;
+}
+
+.nav-btn:hover {
+    background: #f0f0f0;
+    color: #1a1a1a;
+}
+
+.weekday-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 4px;
+}
+
+.weekday {
+    text-align: center;
+    font-size: 11px;
+    color: #999;
+    font-weight: 600;
+    padding: 4px 0;
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+}
+
+.day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    position: relative;
+    border-radius: 50%;
+    transition: all 0.15s ease;
+    z-index: 1;
+    color: #333;
+}
+
+.day:hover:not(.empty) {
+    background: #f0f0f0;
+}
+
+.day.selected {
+    background: #232826 !important;
+    color: #FDFDFB !important;
+    font-weight: 700;
+}
+
+.day.in-range {
+    background: #E8EACC !important;
+    color: #232826;
+    border-radius: 0;
+}
+
+.day.range-start {
+    background: #232826 !important;
+    color: #FDFDFB !important;
+    border-radius: 50% 0 0 50%;
+    font-weight: 700;
+}
+
+.day.range-end {
+    background: #232826 !important;
+    color: #FDFDFB !important;
+    border-radius: 0 50% 50% 0;
+    font-weight: 700;
+}
+
+.day.range-start.range-end {
+    border-radius: 50%;
+}
+
+.day.empty {
+    cursor: default;
+}
+
+/* ========== City Dropdown (Airbnb Style) ========== */
+.city-dropdown-list {
+    width: 280px;
+    max-height: 296px;
+    overflow-y: auto;
+    padding: 12px 0;
+    background-color: #ffffff;
+    border-radius: 9px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    border: 1px solid #EBEBEB;
+}
+
+.city-option {
+    padding: 12px 24px;
+    font-size: 16px;
+    color: #1e1e1e;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.city-option:hover {
+    background-color: #8C9C7C;
+    color: #FDFDFB;
+}
+
+/* Initially highlight selected city, but let hover take over once mouse moves */
+.city-dropdown-list:not(:hover) .city-option.selected {
+    background-color: #8C9C7C;
+    color: #FDFDFB;
+}
+
+.city-option.selected {
+    font-weight: 700;
+    color: #1c1c1c;
+}
+
+/* Custom Scrollbar for Dropdown */
+.city-dropdown-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.city-dropdown-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.city-dropdown-list::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.city-dropdown-list::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* ========== Bottom Controls ========== */
+.search-bottom-row {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 0 10px;
+}
+
+.control-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.toggle-switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    background-color: #ffffff;
+    border: 1px solid #505050;
+    border-radius: 999px;
+    transition: background-color 0.2s;
+}
+
+.toggle-switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    background-color: #8C9C7C;
+    border-radius: 50%;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.control-item.active .toggle-switch {
+    background-color: #8C9C7C;
+    border-color: #8C9C7C;
+}
+
+.control-item.active .toggle-switch::after {
+    transform: translateX(20px);
+    background-color: #FDFDFB;
+}
+
+.control-label {
+    font-size: 14px;
+    color: #444;
+    font-weight: 500;
+}
+
+.age-display {
+    border: 1.5px solid #dcdcdc;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #717171;
+    background: #f9f9f9;
+}
+
+.info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8C9C7C;
+}
+
+/* ========== Search Card (Home page) ========== */
+.search-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 30px 40px;
+    width: 100%;
+    max-width: 1100px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    position: relative;
+    margin-top: 40px;
+    text-align: left;
+}
+
+.search-card-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #232826;
+    margin: 0 0 25px;
+    line-height: 1.2;
+}
+
+.free-cancellation-badge {
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    background: #8C9C7C;
+    color: #ffffff;
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}

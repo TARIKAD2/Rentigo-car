@@ -1,0 +1,115 @@
+/* ========== Button Base ========== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius, 10px);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ========== Sizes ========== */
+.btn--sm {
+  font-size: 0.82rem;
+  padding: 8px 16px;
+}
+
+.btn--md {
+  font-size: 0.9rem;
+  padding: 11px 24px;
+}
+
+.btn--lg {
+  font-size: 1rem;
+  padding: 14px 32px;
+}
+
+/* ========== Variants ========== */
+.btn--primary {
+  background: var(--color-primary, #082BCB);
+  color: #ffffff;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-secondary, #2599FB);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(8, 43, 203, 0.2);
+}
+
+.btn--secondary {
+  background: var(--color-surface, #f7f8fc);
+  color: var(--color-primary, #082BCB);
+  border: 1px solid var(--color-border, #e5e7eb);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background: #eef0f7;
+  border-color: var(--color-primary, #082BCB);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--color-primary, #082BCB);
+  border: 1.5px solid var(--color-primary, #082BCB);
+}
+
+.btn--outline:hover:not(:disabled) {
+  background: rgba(8, 43, 203, 0.04);
+}
+
+.btn--danger {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+/* ========== Full Width ========== */
+.btn--full {
+  width: 100%;
+}
+
+/* ========== Loading ========== */
+.btn--loading {
+  pointer-events: none;
+}
+
+.btn__spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: btn-spin 0.6s linear infinite;
+  position: absolute;
+}
+
+.btn--secondary .btn__spinner,
+.btn--outline .btn__spinner {
+  border-color: rgba(8, 43, 203, 0.2);
+  border-top-color: var(--color-primary, #082BCB);
+}
+
+.btn__text--hidden {
+  visibility: hidden;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

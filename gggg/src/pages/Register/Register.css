@@ -1,0 +1,3 @@
+/* Register shares styles from Login.css via the auth-* classes */
+/* Import Login.css styles — they use the same auth-page, auth-card, etc. */
+@import '../Login/Login.css';

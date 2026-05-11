@@ -1,0 +1,84 @@
+/* ========== Modal Overlay ========== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(222, 222, 222, 0.647);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+  animation: modal-fade-in 0.3s ease;
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========== Modal Box ========== */
+.modal {
+  background: var(--color-bg, #000000);
+  border-radius: 5px;
+  width: 100%;
+  max-width: 430px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(100, 100, 100, 0.786);
+  animation: modal-slide-up 0.35s ease;
+}
+
+@keyframes modal-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ========== Header ========== */
+.modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal__title {
+  font-size: 1.15rem;
+  font-weight: 650;
+  color: var(--color-text, #1a1a2e);
+}
+
+.modal__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--color-surface, #f7f8fc);
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--color-text-muted, #6b7280);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.modal__close:hover {
+  background: #eef0f7;
+  color: var(--color-text, #1a1a2e);
+}
+
+/* ========== Body ========== */
+.modal__body {
+  padding: 10px 24px 15px;
+}

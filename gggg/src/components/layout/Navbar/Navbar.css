@@ -1,0 +1,467 @@
+/* Navbar Container */
+.navbar {
+  background-color: #fcfff8;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  border-bottom: 1px solid #c5c9b8ac;
+  font-family: 'Outfit', sans-serif;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  height: 80px;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Left: Logo */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  margin-left: 30px;
+}
+
+.navbar-logo-img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Center: Navigation Links */
+.nav-menu {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  gap: 30px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.nav-link {
+  color: #22201E;
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 16px;
+  padding: 8px 16px;
+  border-radius: 30px;
+  transition: all 0.4s ease-in-out;
+
+}
+
+.nav-link:hover {
+  background-color: #d5d5d567;
+}
+
+.nav-link.active {
+  color: #8C9C7C;
+}
+
+.mobile-only {
+  display: none;
+}
+
+/* Right: Actions */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  margin-left: auto;
+}
+
+.nav-landlord-link {
+  color: #22201E;
+  font-weight: 650;
+  font-size: 16px;
+  padding: 8px 22px;
+  transition: opacity 0.2s;
+
+}
+
+.nav-landlord-link:active {
+  color: #8C9C7C;
+}
+
+
+
+/* Profile Dropdown */
+.profile-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+}
+
+.profile-icon-btn {
+  display: flex;
+  align-items: center;
+  gap: 0px;
+  border-radius: 50px;
+  padding: 5px 5px;
+  border: 1.5px solid #8e8d8d;
+
+}
+
+.profile-icon-btn:hover {
+  background-color: #f3f3f3;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(68% + 8px);
+  right: 0;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 200px;
+  border: 1px solid #f0f0f0;
+}
+
+
+/* Buttons */
+.dropdown-btn,
+.nav-btn {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
+  transition: opacity 0.2s;
+  width: 100%;
+}
+
+.sign-in-btn {
+  background-color: #232826;
+  color: #FDFDFB;
+}
+
+.sign-up-btn {
+  background-color: #f0f0f0;
+  color: #22201E;
+}
+
+.dropdown-btn:hover,
+.nav-btn:hover {
+  opacity: 0.8;
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  gap: 5px;
+  padding: 5px;
+}
+
+.bar {
+  width: 25px;
+  height: 3px;
+  background-color: #22201E;
+  transition: all 0.3s ease;
+  border-radius: 3px;
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 768px) {
+  .nav-landlord-link {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 80px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 80px);
+    background-color: #ffffff;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px 20px;
+    transition: left 0.3s ease;
+    gap: 20px;
+  }
+
+  .nav-menu.active {
+    left: 0;
+  }
+
+  .nav-item {
+    width: 100%;
+  }
+
+  .nav-link {
+    width: 100%;
+    display: block;
+    padding: 15px 20px;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+
+  .nav-mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 0 20px;
+  }
+
+  .profile-container {
+    display: none;
+    /* Hide desktop profile dropdown on mobile, show inside menu instead */
+  }
+
+  .bar.open:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .bar.open:nth-child(2) {
+    opacity: 0;
+  }
+
+  .bar.open:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
+
+/* =========================================
+   AIRBNB-STYLE NAVBAR SEARCH
+   ========================================= */
+
+/* Backdrop overlay */
+.search-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.25);
+  z-index: 998;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.search-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Navbar container changes when expanded */
+.navbar {
+  transition: height 0.3s ease;
+}
+
+.navbar.search-expanded {
+  height: 140px;
+  /* enough space for the full search bar below */
+}
+
+/* Container for the center items */
+.navbar-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: 100%;
+}
+
+.navbar-search-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Compact Pill */
+.compact-search-pill {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 40px;
+  padding: 8px 8px 8px 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+  z-index: 10;
+}
+
+.compact-search-pill:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+}
+
+.compact-search-pill.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+  position: absolute;
+}
+
+.compact-pill-btn {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #222222;
+  cursor: pointer;
+  padding: 0 8px;
+}
+
+.compact-pill-divider {
+  width: 1px;
+  height: 24px;
+  background-color: #dddddd;
+  margin: 0 4px;
+}
+
+.compact-search-icon {
+  background-color: #232826;
+  color: #FDFDFB;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 8px;
+}
+
+/* Expanded Search Wrapper */
+.expanded-search-wrapper {
+  position: absolute;
+  top: 75px;
+  /* below the original navbar items */
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px) scale(0.9);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 1000;
+  width: 100%;
+  max-width: 850px;
+  pointer-events: none;
+}
+
+.expanded-search-wrapper.active {
+  transform: translateX(-50%) translateY(0) scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Modify the search bar styling to fit perfectly when expanded */
+.expanded-search-wrapper .hero-search-bar {
+  margin: 0;
+  width: 100%;
+  background: #f7f7f7;
+  border-radius: 60px;
+  box-shadow: none;
+  border: 1px solid #ebebeb;
+}
+
+.expanded-search-wrapper .hero-search-bar:hover {
+  background: #ebebeb;
+}
+
+.expanded-search-wrapper .search-section {
+  border-radius: 60px;
+}
+
+.expanded-search-wrapper .search-section:hover {
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ========== Integrated Navbar Search ========== */
+.navbar-search-container {
+  flex: 1;
+  max-width: 750px;
+  /* Reduced from 900px */
+  margin: 0 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-search-bar.navbar-integrated-search {
+  gap: 8px;
+  background: transparent;
+}
+
+.navbar-integrated-search .search-main-row {
+  gap: 4px;
+  height: 48px;
+}
+
+.navbar-integrated-search .search-input-box {
+  height: 48px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #f1f3f4;
+  padding: 0 12px;
+}
+
+.navbar-integrated-search .search-input-box:hover {
+  background: #e8eaed;
+}
+
+.navbar-integrated-search .search-input-box label {
+  display: none;
+  /* Kayak style hides labels in navbar */
+}
+
+.navbar-integrated-search .search-input-box .input-icon {
+  transform: scale(0.9);
+}
+
+.navbar-integrated-search .search-input-box .value-text {
+  font-size: 14px;
+}
+
+.navbar-integrated-search .search-submit-btn {
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.navbar-integrated-search .search-bottom-row {
+  display: none;
+  /* Hide toggle and driver age in navbar */
+}
+
+/* Specific box sizing in navbar */
+.navbar-integrated-search .search-input-box.city-box {
+  flex: 2;
+}
+
+.navbar-integrated-search .search-input-box.date-box {
+  flex: 1.5;
+}
+
+.navbar-integrated-search .search-input-box.time-box {
+  flex: 0.8;
+}

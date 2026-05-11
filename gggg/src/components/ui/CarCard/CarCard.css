@@ -1,0 +1,372 @@
+.top-picks-card {
+    background: #ffffff;
+    border-radius: 23px;
+    overflow: visible;
+    /* bdel hidden b visible */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: 1px solid rgba(89, 89, 89, 0.368);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.top-picks-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.242);
+    border-color: rgba(0, 0, 0, 0.541);
+    overflow: visible;
+    z-index: 10;
+}
+
+.card-image-wrapper {
+    position: relative;
+    height: 150px;
+    background: #ffffffb8;
+    overflow: hidden;
+    border-radius: 23px 23px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-image {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-heart-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+    z-index: 5;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.card-heart-btn svg {
+    width: 28px;
+    height: 28px;
+    stroke: #ffffff;
+    stroke-width: 1.5;
+    fill: rgba(0, 0, 0, 0.2);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+    transition: all 0.3s ease;
+}
+
+.card-heart-btn:hover svg {
+    transform: scale(1.2);
+    stroke: #F10200;
+}
+
+.card-heart-btn.wishlisted svg {
+    stroke: #F10200;
+    fill: #F10200;
+    filter: drop-shadow(0 2px 8px rgba(241, 2, 0, 0.5));
+}
+
+
+
+.card-content {
+
+    align-items: flex-start;
+
+}
+
+.card-info-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 7px;
+}
+
+.card-title {
+    font-size: 17.1px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin: 0 0 0px;
+    letter-spacing: -0.5px;
+}
+
+.card-insurance {
+    font-size: 9px;
+    color: #008a05;
+    background: #e6f4e7;
+
+    border-radius: 8px;
+    font-weight: 800;
+
+    text-transform: uppercase;
+    align-self: flex-start;
+
+}
+
+.card-price-day {
+    text-align: right;
+}
+
+.card-price-day .price-amount {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0d0d0d;
+    letter-spacing: -1px;
+}
+
+.card-price-week {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 4px;
+    color: #717171;
+    margin-top: 4px;
+}
+
+.card-price-week .price-amount {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.card-price-week .price-period {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.card-divider {
+    height: 1px;
+    background: rgba(158, 158, 158, 0.288);
+    margin: 0 0 4px;
+}
+
+
+.card-info-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.card-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.card-detail {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    color: #717171;
+    font-weight: 700;
+}
+
+.card-detail svg {
+    margin-right: 8px;
+    color: #1a1a1a;
+    opacity: 0.7;
+}
+
+.card-stars {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    background: #fcfcfc;
+    padding: 3px 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.star {
+    font-size: 11px;
+    color: #e0e0e0;
+}
+
+.star.active {
+    color: #F10200;
+}
+
+.rating-number {
+    font-weight: 800;
+    font-size: 11px;
+    color: #1a1a1a;
+    margin-left: 4px;
+}
+
+.card-book-btn {
+    width: 90%;
+    padding: 10px;
+    background: #ffffff;
+    color: #f10200;
+    border: 1.5px solid #f10200;
+    border-radius: 11px;
+    font-size: 13.6px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: auto;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.card-book-btn:hover {
+    background: #F10200;
+    color: #ffffff;
+    border-color: #F10200;
+    box-shadow: 0 8px 20px rgba(241, 2, 0, 0.2);
+}
+
+/* Featured Badge */
+.featured-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: #F10200;
+    color: #ffffff;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(241, 2, 0, 0.3);
+}
+
+/* ========== New Premium Car Card (For Cars Page) ========== */
+.premium-car-card {
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 260px;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.premium-car-card:hover {
+    border-color: #cccccc;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.premium-card-image-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #ffffff;
+}
+
+.premium-card-image {
+    max-width: 100%;
+    max-height: 140px;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.premium-car-card:hover .premium-card-image {
+    transform: scale(1.05);
+}
+
+.premium-card-footer {
+    position: relative;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-top: 1px solid transparent;
+}
+
+.premium-card-hover-bg {
+    position: absolute;
+    top: 0;
+    left: -40px;
+    bottom: 0;
+    width: 90%;
+    background: #E60000;
+    transform: skewX(-15deg);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 1;
+}
+
+.premium-car-card:hover .premium-card-hover-bg {
+    opacity: 1;
+}
+
+.premium-card-footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: relative;
+    z-index: 2;
+}
+
+.premium-card-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.premium-card-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #111111;
+    margin: 0;
+    transition: color 0.2s ease;
+}
+
+.premium-card-arrow {
+    width: 16px;
+    height: 16px;
+    background: #111111;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    transition: background 0.2s ease;
+}
+
+.premium-card-arrow svg {
+    width: 10px;
+    height: 10px;
+    stroke: #ffffff;
+    margin-left: 1px;
+    transition: stroke 0.2s ease;
+}
+
+.premium-card-price {
+    font-size: 13px;
+    font-weight: 600;
+    color: #666666;
+    transition: color 0.2s ease;
+}
+
+/* Hover States for Text & Arrow */
+.premium-car-card:hover .premium-card-title,
+.premium-car-card:hover .premium-card-price {
+    color: #ffffff;
+}
+
+.premium-car-card:hover .premium-card-arrow {
+    background: #ffffff;
+}
+
+.premium-car-card:hover .premium-card-arrow svg {
+    stroke: #E60000;
+}
