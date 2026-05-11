@@ -4,34 +4,31 @@ const {
   getCar,
   createCar,
   updateCar,
-  deleteCar,
-  addReview,
-  getReviews,
-  getMyCars
+  deleteCar
 } = require('../controllers/cars.controller');
-
-const { protect } = require('../middleware/auth.middleware');
-const { authorize } = require('../middleware/role.middleware');
-const upload = require('../middleware/upload.middleware');
+const { protect, admin, authorizeRoles } = require('../middleware/auth.middleware');
 
 const router = express.Router();
 
-router.get('/my-cars', protect, authorize('owner', 'admin'), getMyCars);
+const upload = require('../middleware/upload.middleware');
 
-router
-  .route('/')
-  .get(getCars)
-  .post(protect, authorize('owner', 'admin'), upload.array('images', 5), createCar);
+router.get('/', getCars);
+router.get('/:id', getCar);
 
-router
-  .route('/:id')
-  .get(getCar)
-  .put(protect, authorize('owner', 'admin'), updateCar)
-  .delete(protect, authorize('owner', 'admin'), deleteCar);
+// Role authorized routes
+router.post('/', protect, authorizeRoles('owner', 'admin'), upload.single('image'), createCar);
+router.put('/:id', protect, authorizeRoles('owner', 'admin'), upload.single('image'), updateCar);
+router.delete('/:id', protect, authorizeRoles('owner', 'admin'), deleteCar);
 
-router
-  .route('/:id/reviews')
-  .get(getReviews)
-  .post(protect, addReview);
+// Upload image route
+router.post('/upload', protect, authorizeRoles('owner', 'admin'), upload.single('image'), (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ success: false, message: 'Please upload a file' });
+  }
+  res.status(200).json({
+    success: true,
+    data: `/uploads/cars/${req.file.filename}`
+  });
+});
 
 module.exports = router;

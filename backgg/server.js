@@ -10,6 +10,14 @@ dotenv.config();
 // Connect to database
 connectDB();
 
+const authRoutes = require('./routes/auth.routes');
+const carRoutes = require('./routes/cars.routes');
+const bookingRoutes = require('./routes/bookings.routes');
+const userRoutes = require('./routes/users.routes');
+const reviewRoutes = require('./routes/reviews.routes');
+const adminRoutes = require('./routes/admin.routes');
+const ownerRoutes = require('./routes/owner.routes');
+
 const app = express();
 
 // Body parser
@@ -23,10 +31,13 @@ app.use(cors({ origin: 'http://localhost:3000', credentials: true }));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Mount routers
-app.use('/api/auth', require('./routes/auth.routes'));
-app.use('/api/cars', require('./routes/cars.routes'));
-app.use('/api/bookings', require('./routes/bookings.routes'));
-app.use('/api/users', require('./routes/users.routes'));
+app.use('/api/auth', authRoutes);
+app.use('/api/cars', carRoutes);
+app.use('/api/bookings', bookingRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/reviews', reviewRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/owner', ownerRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {

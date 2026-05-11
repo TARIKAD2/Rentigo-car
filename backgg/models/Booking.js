@@ -1,31 +1,44 @@
 const mongoose = require('mongoose');
 
 const BookingSchema = new mongoose.Schema({
-  user_id: {
+  user: {
     type: mongoose.Schema.ObjectId,
     ref: 'User',
     required: true
   },
-  car_id: {
+  car: {
     type: mongoose.Schema.ObjectId,
     ref: 'Car',
     required: true
   },
-  start_date: {
+  startDate: {
     type: Date,
     required: [true, 'Please add a start date']
   },
-  end_date: {
+  endDate: {
     type: Date,
     required: [true, 'Please add an end date']
   },
-  total_price: {
+  totalDays: {
     type: Number,
     required: true
   },
+  totalPrice: {
+    type: Number,
+    required: true
+  },
+  firstName: String,
+  lastName: String,
+  phone: String,
+  city: String,
+  paymentMethod: {
+    type: String,
+    enum: ['card', 'on-pickup'],
+    default: 'on-pickup'
+  },
   status: {
     type: String,
-    enum: ['pending', 'confirmed', 'completed', 'cancelled'],
+    enum: ['pending', 'confirmed', 'cancelled', 'completed'],
     default: 'pending'
   },
   createdAt: {

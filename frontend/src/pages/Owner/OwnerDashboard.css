@@ -1,0 +1,98 @@
+.owner-dashboard {
+  animation: fadeIn 0.4s ease;
+}
+
+.owner-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #232826;
+  margin-bottom: 2rem;
+  letter-spacing: -0.5px;
+}
+
+.owner-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.owner-stat-card {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eaeaea;
+  transition: all 0.3s ease;
+}
+
+.owner-stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  border-color: #d1d5db;
+}
+
+.ow-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ow-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.ow-label {
+  font-size: 0.8125rem;
+  color: #717171;
+  font-weight: 500;
+}
+
+.ow-value {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #232826;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.owner-welcome-banner {
+  background: linear-gradient(135deg, #1a1c1b 0%, #2d3431 100%);
+  color: white;
+  padding: 2.5rem;
+  border-radius: 24px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.owner-welcome-banner h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #8C9C7C;
+  letter-spacing: -0.5px;
+}
+
+.owner-welcome-banner p {
+  color: #b0b5b2;
+  margin: 0;
+}
+
+.owner-loading {
+  text-align: center;
+  padding: 3rem;
+  color: #717171;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

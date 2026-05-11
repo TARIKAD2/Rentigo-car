@@ -1,0 +1,27 @@
+.rating-stars {
+  display: flex;
+  gap: 0.125rem;
+}
+
+.comment-bubble {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #f8fafc;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  max-width: 300px;
+}
+
+.comment-text {
+  font-size: 0.875rem;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.comment-bubble svg {
+  color: #b0b5b2;
+  flex-shrink: 0;
+}

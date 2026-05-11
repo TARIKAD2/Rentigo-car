@@ -1,12 +1,12 @@
 const mongoose = require('mongoose');
 
 const ReviewSchema = new mongoose.Schema({
-  user_id: {
+  user: {
     type: mongoose.Schema.ObjectId,
     ref: 'User',
     required: true
   },
-  car_id: {
+  car: {
     type: mongoose.Schema.ObjectId,
     ref: 'Car',
     required: true
