@@ -1,0 +1,10 @@
+# React specific
+node_modules/
+.env*
+build/
+coverage/
+.DS_Store
+.vscode/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
