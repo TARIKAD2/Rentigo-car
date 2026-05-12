@@ -52,3 +52,21 @@ backgg/uploads/
 
 # Misc
 *.tgz
+
+# Temporary test files
+test_add_car.js
+test_crud.js
+test_crud2.js
+test_form.js
+
+# Tests folder
+tests/
+scripts/# Temporary test files
+test_add_car.js
+test_crud.js
+test_crud2.js
+test_form.js
+
+# Tests folder
+tests/
+scripts/
